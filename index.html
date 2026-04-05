@@ -254,8 +254,9 @@ section{padding:9rem 3rem;position:relative;z-index:1;}
 .ct-big{font-size:clamp(2.5rem,6vw,5.5rem);font-weight:800;letter-spacing:-.03em;line-height:1.1;margin-bottom:2rem;}
 .ct-big em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;}
 .ct-sub{color:var(--gray-lt);font-size:1rem;line-height:1.85;max-width:460px;font-weight:400;}
-.ct-links{display:flex;flex-wrap:wrap;margin-top:3.5rem;border:.5px solid var(--border);}
+.ct-links{display:flex;flex-wrap:nowrap;margin-top:3.5rem;border:.5px solid var(--border);}
 .clink{
+  flex:1 1 0;min-width:0;
   display:flex;align-items:center;gap:.75rem;
   color:var(--gray);text-decoration:none;
   font-family:'DM Mono',monospace;font-size:.76rem;
