@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kaushki Singh — AI-Driven Full Stack Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#080808;--white:#f4f2ed;--gray:#7a7a72;--gray-lt:#a8a89f;
+  --purple:#7c5cfc;--electric:#a78bfa;--blue:#3b82f6;
+  --card-bg:#0f0f0f;--border:rgba(255,255,255,0.07);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--black);color:var(--white);font-family:'Syne',sans-serif;overflow-x:hidden;cursor:none;}
+
+/* NOISE */
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.6;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  background-size:300px;
+}
+
+/* CURSOR */
+#cur{position:fixed;width:8px;height:8px;background:var(--white);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .25s,height .25s;mix-blend-mode:difference;}
+#cur-ring{position:fixed;width:36px;height:36px;border:1px solid rgba(255,255,255,0.28);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .3s,height .3s,border-color .3s;}
+#cur-glow{position:fixed;width:320px;height:320px;border-radius:50%;pointer-events:none;z-index:1;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(124,92,252,.05) 0%,transparent 70%);transition:left .9s ease,top .9s ease;}
+body.hovering #cur{width:16px;height:16px;}
+body.hovering #cur-ring{width:52px;height:52px;border-color:rgba(167,139,250,.5);}
+
+/* PROGRESS */
+#prog{position:fixed;top:0;left:0;height:1px;background:linear-gradient(90deg,var(--purple),var(--electric),var(--blue));z-index:1000;width:0%;box-shadow:0 0 10px rgba(167,139,250,.5);}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;padding:1.5rem 3rem;
+  display:flex;justify-content:space-between;align-items:center;
+  z-index:100;background:rgba(8,8,8,.75);
+  backdrop-filter:blur(28px) saturate(180%);
+  border-bottom:.5px solid var(--border);
+  animation:navDrop .9s cubic-bezier(.16,1,.3,1) both;
+}
+@keyframes navDrop{from{transform:translateY(-110%);opacity:0;}to{transform:none;opacity:1;}}
+.nav-logo{font-size:.88rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--white);text-decoration:none;position:relative;}
+.nav-logo::after{content:'';position:absolute;bottom:-2px;left:0;width:0;height:1px;background:var(--electric);transition:width .4s ease;}
+.nav-logo:hover::after{width:100%;}
+.nav-links{display:flex;gap:2.5rem;}
+.nav-links a{color:var(--gray);font-size:.74rem;text-decoration:none;letter-spacing:.1em;text-transform:uppercase;transition:color .3s;position:relative;}
+.nav-links a::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:1px;background:var(--electric);transition:width .35s ease;}
+.nav-links a:hover{color:var(--white);}
+.nav-links a:hover::after,.nav-links a.active::after{width:100%;}
+.nav-links a.active{color:var(--white);}
+
+/* HERO */
+#hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:9rem 3rem 5rem;position:relative;overflow:hidden;z-index:1;}
+.hero-grid{
+  position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px);
+  background-size:80px 80px;
+  animation:gridShift 25s linear infinite;
+}
+@keyframes gridShift{from{background-position:0 0;}to{background-position:80px 80px;}}
+.orb{position:absolute;border-radius:50%;pointer-events:none;filter:blur(90px);}
+.orb1{top:-25%;right:-15%;width:750px;height:750px;background:radial-gradient(circle,rgba(124,92,252,.11) 0%,transparent 70%);animation:orbPulse 9s ease-in-out infinite alternate;}
+.orb2{bottom:-25%;left:-15%;width:550px;height:550px;background:radial-gradient(circle,rgba(59,130,246,.06) 0%,transparent 70%);animation:orbPulse 11s ease-in-out infinite alternate-reverse;}
+@keyframes orbPulse{from{transform:scale(1) translate(0,0);}to{transform:scale(1.12) translate(20px,-20px);}}
+
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:.6rem;
+  font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--electric);margin-bottom:2.5rem;font-family:'DM Mono',monospace;
+  opacity:0;animation:riseIn .7s .45s cubic-bezier(.16,1,.3,1) both;
+}
+.hero-eyebrow::before{content:'';width:28px;height:1px;background:var(--electric);}
+.e-dot{width:5px;height:5px;border-radius:50%;background:var(--electric);animation:blink 2.2s ease-in-out infinite;}
+@keyframes blink{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.3;transform:scale(.6);}}
+
+.hero-h1{font-size:clamp(3rem,7.5vw,7.8rem);font-weight:800;line-height:1.0;letter-spacing:-.03em;max-width:980px;margin-bottom:2.5rem;}
+.hl{display:block;overflow:hidden;}
+.hl span{display:block;opacity:0;transform:translateY(105%);animation:slideUp .95s cubic-bezier(.16,1,.3,1) both;}
+.hl:nth-child(1) span{animation-delay:.58s;}
+.hl:nth-child(2) span{animation-delay:.76s;}
+@keyframes slideUp{to{opacity:1;transform:none;}}
+.hero-h1 em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;color:transparent;-webkit-text-stroke:1.5px var(--white);}
+
+.hero-sub{font-size:1.05rem;color:var(--gray-lt);max-width:400px;line-height:1.85;margin-bottom:3rem;font-weight:400;opacity:0;animation:riseIn .8s .92s cubic-bezier(.16,1,.3,1) both;}
+
+.hero-ctas{display:flex;gap:1rem;align-items:center;opacity:0;animation:riseIn .8s 1.08s cubic-bezier(.16,1,.3,1) both;}
+.btn-p{
+  padding:1rem 2.4rem;background:var(--white);color:var(--black);
+  font-family:'Syne',sans-serif;font-weight:700;font-size:.78rem;
+  letter-spacing:.1em;text-transform:uppercase;border:none;cursor:none;
+  text-decoration:none;display:inline-block;position:relative;overflow:hidden;
+}
+.btn-p::before{content:'';position:absolute;inset:0;background:var(--electric);transform:translateX(-101%);transition:transform .42s cubic-bezier(.16,1,.3,1);}
+.btn-p:hover::before{transform:none;}
+.btn-p .lbl{position:relative;z-index:1;transition:color .1s;}
+.btn-g{
+  padding:1rem 2.4rem;background:transparent;color:var(--white);
+  font-family:'Syne',sans-serif;font-weight:600;font-size:.78rem;
+  letter-spacing:.1em;text-transform:uppercase;
+  border:.5px solid rgba(255,255,255,.22);cursor:none;
+  text-decoration:none;display:inline-block;
+  transition:border-color .35s,color .35s;
+}
+.btn-g:hover{border-color:var(--electric);color:var(--electric);}
+
+.scroll-hint{
+  position:absolute;bottom:2.5rem;left:3rem;
+  display:flex;align-items:center;gap:.75rem;
+  font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--gray);font-family:'DM Mono',monospace;
+  opacity:0;animation:riseIn .6s 1.35s ease both;
+}
+.s-mouse{width:18px;height:26px;border:1px solid rgba(255,255,255,.2);border-radius:9px;position:relative;}
+.s-mouse::after{content:'';position:absolute;top:5px;left:50%;transform:translateX(-50%);width:2px;height:5px;background:var(--electric);border-radius:2px;animation:mDrop 2s ease-in-out infinite;}
+@keyframes mDrop{0%{opacity:1;transform:translateX(-50%) translateY(0);}100%{opacity:0;transform:translateX(-50%) translateY(9px);}}
+@keyframes riseIn{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:none;}}
+
+/* MARQUEE */
+.mq-wrap{overflow:hidden;border-top:.5px solid var(--border);border-bottom:.5px solid var(--border);padding:.85rem 0;position:relative;z-index:1;}
+.mq-track{display:flex;gap:3rem;animation:mq 22s linear infinite;white-space:nowrap;}
+.mq-track span{font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gray);font-family:'DM Mono',monospace;flex-shrink:0;}
+.mq-track span.ac{color:var(--electric);}
+@keyframes mq{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+/* SECTIONS */
+section{padding:9rem 3rem;position:relative;z-index:1;}
+.kicker{font-size:.63rem;letter-spacing:.22em;text-transform:uppercase;color:var(--electric);margin-bottom:1.5rem;font-family:'DM Mono',monospace;display:flex;align-items:center;gap:.75rem;}
+.kicker::before{content:'';width:20px;height:1px;background:var(--electric);}
+.sh2{font-size:clamp(2.3rem,4.5vw,4.8rem);font-weight:800;line-height:1.05;letter-spacing:-.03em;margin-bottom:1.5rem;}
+.sh2 em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;color:var(--electric);}
+
+/* REVEAL CLASSES */
+.rv{opacity:0;transform:translateY(30px);transition:opacity .85s cubic-bezier(.16,1,.3,1),transform .85s cubic-bezier(.16,1,.3,1);}
+.rv-l{opacity:0;transform:translateX(-28px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1);}
+.rv-s{opacity:0;transform:scale(.93);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1);}
+.rv.in,.rv-l.in,.rv-s.in{opacity:1;transform:none;}
+
+/* ABOUT */
+#about{border-top:.5px solid var(--border);}
+.ab-grid{display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:start;}
+.ab-text p{color:var(--gray-lt);line-height:1.88;margin-bottom:1.5rem;font-size:.98rem;font-weight:400;}
+.ab-text p strong{color:var(--white);font-weight:600;}
+.journey{margin-top:2.5rem;}
+.jstep{
+  display:flex;gap:1.2rem;align-items:flex-start;
+  padding:1.6rem 0;border-bottom:.5px solid var(--border);
+  opacity:0;transform:translateX(26px);
+  transition:opacity .75s cubic-bezier(.16,1,.3,1),transform .75s cubic-bezier(.16,1,.3,1);
+}
+.jstep.in{opacity:1;transform:none;}
+.jstep:hover .jdot{box-shadow:0 0 12px rgba(167,139,250,.6);}
+.jnum{font-family:'DM Mono',monospace;font-size:.66rem;color:var(--electric);min-width:26px;padding-top:.25rem;}
+.jdot{width:6px;height:6px;border-radius:50%;background:var(--electric);flex-shrink:0;margin-top:.5rem;transition:box-shadow .3s;}
+.jbody h4{font-size:.98rem;font-weight:700;margin-bottom:.28rem;color:var(--white);}
+.jbody p{color:var(--gray);font-size:.83rem;line-height:1.7;}
+
+/* WORK */
+#work{background:#0b0b0b;border-top:.5px solid var(--border);}
+.proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);}
+.pcard{
+  background:var(--card-bg);padding:2.8rem 2.2rem 2.5rem;
+  cursor:none;position:relative;overflow:hidden;
+  opacity:0;transform:translateY(34px);
+  transition:opacity .75s cubic-bezier(.16,1,.3,1),transform .75s cubic-bezier(.16,1,.3,1),background .4s;
+}
+.pcard.in{opacity:1;transform:none;}
+.pcard:hover{background:#141414;}
+/* shimmer sweep */
+.pcard::before{content:'';position:absolute;top:0;left:-100%;width:60%;height:100%;background:linear-gradient(105deg,transparent,rgba(167,139,250,.04),transparent);transition:left .6s ease;pointer-events:none;}
+.pcard:hover::before{left:150%;}
+/* top accent line */
+.pcard::after{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(167,139,250,.6),transparent);opacity:0;transition:opacity .4s;}
+.pcard:hover::after{opacity:1;}
+.pnum{font-family:'DM Mono',monospace;font-size:.63rem;color:var(--electric);margin-bottom:2rem;letter-spacing:.1em;}
+.ptitle{font-size:1.15rem;font-weight:700;margin-bottom:1rem;line-height:1.35;color:var(--white);}
+.pdesc{color:var(--gray);font-size:.84rem;line-height:1.78;margin-bottom:2rem;font-weight:400;}
+.ptags{display:flex;flex-wrap:wrap;gap:.4rem;}
+.tag{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.08em;padding:.26rem .68rem;border:.5px solid var(--border);color:var(--gray);text-transform:uppercase;transition:border-color .3s,color .3s;}
+.pcard:hover .tag{border-color:rgba(167,139,250,.28);color:var(--gray-lt);}
+.parr{position:absolute;top:2rem;right:2rem;font-size:1rem;color:rgba(255,255,255,.08);transition:color .35s,transform .4s cubic-bezier(.34,1.56,.64,1);}
+.pcard:hover .parr{color:var(--electric);transform:translate(5px,-5px);}
+
+/* SKILLS */
+#skills{border-top:.5px solid var(--border);}
+.sk-inner{display:grid;grid-template-columns:1fr 2fr;gap:6rem;align-items:start;}
+.sk-cats{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;margin-top:3.5rem;}
+.scat{opacity:0;transform:translateY(20px);transition:opacity .65s cubic-bezier(.16,1,.3,1),transform .65s;}
+.scat.in{opacity:1;transform:none;}
+.scat-lbl{font-size:.63rem;letter-spacing:.18em;text-transform:uppercase;color:var(--electric);font-family:'DM Mono',monospace;margin-bottom:1.2rem;}
+.sitem{
+  display:flex;align-items:center;gap:.7rem;
+  padding:.62rem 0;border-bottom:.5px solid var(--border);
+  font-size:.87rem;color:var(--gray);
+  transition:color .28s,padding-left .28s cubic-bezier(.16,1,.3,1);cursor:default;
+}
+.sitem:hover{color:var(--white);padding-left:.3rem;}
+.sdot{width:3px;height:3px;background:var(--electric);border-radius:50%;flex-shrink:0;transition:transform .28s;}
+.sitem:hover .sdot{transform:scale(1.8);}
+
+/* IMPACT */
+#impact{background:#0b0b0b;border-top:.5px solid var(--border);}
+.imp-inner{display:grid;grid-template-columns:1.3fr 1fr;gap:5rem;align-items:center;margin-top:4rem;}
+.award-card{border:.5px solid rgba(167,139,250,.28);padding:3rem;position:relative;overflow:hidden;}
+.award-card::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at top left,rgba(124,92,252,.07) 0%,transparent 60%);pointer-events:none;}
+.award-card::after{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(167,139,250,.55),transparent);}
+.astar{font-size:1.5rem;margin-bottom:1.2rem;display:inline-block;animation:starTick 5s ease-in-out infinite;}
+@keyframes starTick{0%,85%,100%{transform:rotate(0deg) scale(1);}92%{transform:rotate(18deg) scale(1.1);}96%{transform:rotate(-8deg) scale(1.05);}}
+.aname{font-size:1.85rem;font-weight:800;margin-bottom:.4rem;letter-spacing:-.025em;}
+.atag{color:var(--electric);font-family:'DM Mono',monospace;font-size:.72rem;letter-spacing:.12em;}
+.ayears{display:flex;flex-direction:column;gap:1.2rem;margin-top:1.8rem;}
+.ayear{border-left:1.5px solid rgba(167,139,250,.35);padding-left:1.2rem;transition:border-left-color .3s;}
+.ayear:hover{border-left-color:var(--electric);}
+.ayear strong{display:block;color:var(--white);font-size:.88rem;font-weight:700;margin-bottom:.22rem;}
+.ayear p{color:var(--gray);font-size:.8rem;line-height:1.65;}
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);}
+.stile{background:var(--card-bg);padding:2rem 1.6rem;position:relative;overflow:hidden;opacity:0;transform:scale(.92);transition:opacity .65s cubic-bezier(.16,1,.3,1),transform .65s;}
+.stile.in{opacity:1;transform:none;}
+.stile::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at center,rgba(124,92,252,.06) 0%,transparent 70%);opacity:0;transition:opacity .4s;}
+.stile:hover::before{opacity:1;}
+.snum{font-size:2.5rem;font-weight:800;letter-spacing:-.04em;line-height:1;margin-bottom:.5rem;}
+.slbl{color:var(--gray);font-size:.76rem;font-weight:400;line-height:1.45;}
+
+/* PROCESS */
+#process{border-top:.5px solid var(--border);}
+.proc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:4rem;border:.5px solid var(--border);}
+.pstep{
+  padding:3rem 2rem 2.5rem;border-right:.5px solid var(--border);
+  position:relative;overflow:hidden;
+  opacity:0;transform:translateY(26px);
+  transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s;
+}
+.pstep:last-child{border-right:none;}
+.pstep.in{opacity:1;transform:none;}
+.pstep::before{content:'';position:absolute;bottom:0;left:0;right:0;height:0;background:linear-gradient(to top,rgba(124,92,252,.06),transparent);transition:height .5s ease;}
+.pstep:hover::before{height:100%;}
+.pcircle{
+  width:34px;height:34px;border-radius:50%;
+  border:.5px solid rgba(167,139,250,.38);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'DM Mono',monospace;font-size:.66rem;color:var(--electric);
+  margin-bottom:2rem;background:var(--black);position:relative;z-index:1;
+  transition:border-color .3s,box-shadow .35s;
+}
+.pstep:hover .pcircle{border-color:var(--electric);box-shadow:0 0 18px rgba(167,139,250,.22);}
+.pverb{font-size:1.3rem;font-weight:800;margin-bottom:.7rem;color:var(--white);}
+.pdesc2{color:var(--gray);font-size:.8rem;line-height:1.78;font-weight:400;}
+
+/* CONTACT */
+#contact{border-top:.5px solid var(--border);min-height:70vh;display:flex;flex-direction:column;justify-content:center;}
+.ct-inner{max-width:760px;}
+.ct-big{font-size:clamp(2.5rem,6vw,5.5rem);font-weight:800;letter-spacing:-.03em;line-height:1.1;margin-bottom:2rem;}
+.ct-big em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;}
+.ct-sub{color:var(--gray-lt);font-size:1rem;line-height:1.85;max-width:460px;font-weight:400;}
+.ct-links{display:flex;flex-wrap:wrap;margin-top:3.5rem;border:.5px solid var(--border);}
+.clink{
+  display:flex;align-items:center;gap:.75rem;
+  color:var(--gray);text-decoration:none;
+  font-family:'DM Mono',monospace;font-size:.76rem;
+  letter-spacing:.05em;padding:1.1rem 1.8rem;
+  border-right:.5px solid var(--border);
+  position:relative;overflow:hidden;
+  transition:color .3s,background .3s;
+}
+.clink::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:var(--electric);transform:scaleX(0);transition:transform .38s cubic-bezier(.16,1,.3,1);}
+.clink:hover::after{transform:scaleX(1);}
+.clink:last-child{border-right:none;}
+.clink:hover{color:var(--white);background:rgba(255,255,255,.018);}
+.ci{opacity:.55;transition:opacity .3s;}
+.clink:hover .ci{opacity:1;}
+
+/* FOOTER */
+footer{padding:2rem 3rem;border-top:.5px solid var(--border);display:flex;justify-content:space-between;align-items:center;color:var(--gray);font-size:.7rem;font-family:'DM Mono',monospace;position:relative;z-index:1;}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  nav{padding:1.2rem 1.5rem;}.nav-links{gap:1.5rem;}
+  section{padding:5rem 1.5rem;}#hero{padding:7rem 1.5rem 4rem;}
+  .ab-grid,.sk-inner,.imp-inner{grid-template-columns:1fr;gap:3rem;}
+  .proj-grid{grid-template-columns:1fr;background:none;gap:1px;}
+  .proc-grid{grid-template-columns:1fr 1fr;}
+  .pstep{border-right:none;border-bottom:.5px solid var(--border);}
+  .sk-cats{grid-template-columns:1fr;}
+  .ct-links{flex-direction:column;}
+  .clink{border-right:none;border-bottom:.5px solid var(--border);}
+}
+@media(max-width:600px){
+  .hero-h1{font-size:2.8rem;}.hero-ctas{flex-direction:column;align-items:flex-start;}
+  .nav-links{display:none;}.proc-grid{grid-template-columns:1fr;}.stats-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+<div id="cur"></div>
+<div id="cur-ring"></div>
+<div id="cur-glow"></div>
+<div id="prog"></div>
+
+<nav>
+  <a class="nav-logo" href="#">KS</a>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#work">Work</a>
+    <a href="#skills">Skills</a>
+    <a href="#impact">Impact</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid"></div>
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+
+  <div class="hero-eyebrow">
+    <div class="e-dot"></div>
+    Kaushki Singh — Analyst @ Damco Solutions
+  </div>
+
+  <h1 class="hero-h1">
+    <span class="hl"><span>First your idea <em>clicks.</em></span></span>
+    <span class="hl"><span>Then your system runs.</span></span>
+  </h1>
+
+  <p class="hero-sub">I build AI-powered products that actually ship. Full-stack systems. Real delivery. Zero fluff.</p>
+
+  <div class="hero-ctas">
+    <a href="#work" class="btn-p"><span class="lbl">View Work</span></a>
+    <a href="#contact" class="btn-g">Let's Talk</a>
+  </div>
+
+  <div class="scroll-hint">
+    <div class="s-mouse"></div>
+    Scroll to explore
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="mq-wrap">
+  <div class="mq-track">
+    <span>AI-Driven Development</span><span class="ac">✦</span>
+    <span>Full Stack Systems</span><span class="ac">✦</span>
+    <span>Claude Code</span><span class="ac">✦</span>
+    <span>PostgreSQL</span><span class="ac">✦</span>
+    <span>Agile Leadership</span><span class="ac">✦</span>
+    <span>ERP Delivery</span><span class="ac">✦</span>
+    <span>Python</span><span class="ac">✦</span>
+    <span>Rapid Prototyping</span><span class="ac">✦</span>
+    <span>Star Award 2025 &amp; 2026</span><span class="ac">✦</span>
+    <span>AI-Driven Development</span><span class="ac">✦</span>
+    <span>Full Stack Systems</span><span class="ac">✦</span>
+    <span>Claude Code</span><span class="ac">✦</span>
+    <span>PostgreSQL</span><span class="ac">✦</span>
+    <span>Agile Leadership</span><span class="ac">✦</span>
+    <span>ERP Delivery</span><span class="ac">✦</span>
+    <span>Python</span><span class="ac">✦</span>
+    <span>Rapid Prototyping</span><span class="ac">✦</span>
+    <span>Star Award 2025 &amp; 2026</span><span class="ac">✦</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="kicker">About</div>
+  <div class="ab-grid">
+    <div>
+      <h2 class="sh2 rv">I don't just write code.<br>I design systems <em>that think.</em></h2>
+      <div class="ab-text rv" style="transition-delay:.12s">
+        <p>I'm an <strong>AI-empowered full-stack developer and team leader</strong> currently working as an Analyst at Damco Solutions, Faridabad — at the intersection of engineering precision and product thinking.</p>
+        <p>My work spans building real-time AI applications with Claude Code, leading cross-functional ERP teams through enterprise delivery, and designing data pipelines that turn raw sensor telemetry into decisions.</p>
+        <p>The throughline? <strong>Translating ideas into working products — fast.</strong> No-code thinking, AI-first execution, full ownership from schema design to frontend UI.</p>
+      </div>
+    </div>
+    <div>
+      <div class="kicker" style="margin-top:1rem">Journey</div>
+      <div class="journey">
+        <div class="jstep">
+          <div class="jnum">01</div>
+          <div class="jdot"></div>
+          <div class="jbody">
+            <h4>Software Developer — Data & Systems</h4>
+            <p>Novus Hi-Tech Robotic Systemz · Sep 2023 – Jul 2024. Built Python apps to capture, process, and visualise real-time sensor and telemetry data.</p>
+          </div>
+        </div>
+        <div class="jstep">
+          <div class="jnum">02</div>
+          <div class="jdot"></div>
+          <div class="jbody">
+            <h4>AI Builder — Full Stack</h4>
+            <p>Damco Solutions · Oct 2024 – Present. Architected a full-stack application from scratch using Claude Code — PostgreSQL backend, dynamic frontend, live data updates.</p>
+          </div>
+        </div>
+        <div class="jstep">
+          <div class="jnum">03</div>
+          <div class="jdot"></div>
+          <div class="jbody">
+            <h4>Agile Team Leader — ERP</h4>
+            <p>Led two ERP teams at Damco — sprint planning, retrospectives, functional specs, and cross-functional alignment between developers and business analysts.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section id="work">
+  <div class="kicker">Featured Work</div>
+  <h2 class="sh2 rv">Systems built.<br><em>Impact delivered.</em></h2>
+  <div class="proj-grid" style="margin-top:4rem">
+    <div class="pcard">
+      <div class="pnum">01 · Damco Solutions · 2024–Present</div>
+      <div class="parr">↗</div>
+      <h3 class="ptitle">AI Full Stack Application — Claude Code</h3>
+      <p class="pdesc">Architected and built a full-stack application from scratch using Claude Code as a collaborative AI partner. Designed the PostgreSQL schema, built dynamic frontend interfaces with live database updates — every feature refined through AI-assisted iteration.</p>
+      <div class="ptags">
+        <span class="tag">Claude Code</span><span class="tag">PostgreSQL</span>
+        <span class="tag">Full Stack</span><span class="tag">Real-time UI</span><span class="tag">Python</span>
+      </div>
+    </div>
+    <div class="pcard">
+      <div class="pnum">02 · Damco Solutions · 2024–Present</div>
+      <div class="parr">↗</div>
+      <h3 class="ptitle">ERP Team Leadership & Agile Delivery</h3>
+      <p class="pdesc">Led two ERP cross-functional teams — developers, business analysts, and stakeholders — through full delivery cycles. Defined functional specifications, ran Agile ceremonies, and ensured tight alignment between development goals and business needs.</p>
+      <div class="ptags">
+        <span class="tag">Agile / Scrum</span><span class="tag">Sprint Planning</span>
+        <span class="tag">ERP Systems</span><span class="tag">Functional Specs</span><span class="tag">Stakeholder Mgmt</span>
+      </div>
+    </div>
+    <div class="pcard">
+      <div class="pnum">03 · Novus Hi-Tech Robotic Systemz · 2023–24</div>
+      <div class="parr">↗</div>
+      <h3 class="ptitle">Sensor & Telemetry Data Systems</h3>
+      <p class="pdesc">Built Python applications to capture, process, and visualise real-time sensor and telemetry data. Designed ingestion pipelines, integrated hardware and software systems, and created backend-driven interfaces for diagnostics and decision-making.</p>
+      <div class="ptags">
+        <span class="tag">Python</span><span class="tag">Telemetry / Sensors</span>
+        <span class="tag">Data Pipelines</span><span class="tag">Visualisation</span><span class="tag">System Integration</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="sk-inner">
+    <div>
+      <div class="kicker">Capabilities</div>
+      <h2 class="sh2 rv">Built across<br>the <em>full stack.</em></h2>
+      <p class="rv" style="color:var(--gray-lt);font-size:.94rem;line-height:1.88;margin-top:1.5rem;font-weight:400;transition-delay:.12s">From LLM integration to sprint retrospectives — the range is intentional. Real systems need builders who understand every layer.</p>
+    </div>
+    <div class="sk-cats">
+      <div class="scat">
+        <div class="scat-lbl">AI Development</div>
+        <div class="sitem"><div class="sdot"></div>Claude Code</div>
+        <div class="sitem"><div class="sdot"></div>AI-driven code iteration</div>
+        <div class="sitem"><div class="sdot"></div>Prompt engineering</div>
+        <div class="sitem"><div class="sdot"></div>Vibecoding / Python AI</div>
+      </div>
+      <div class="scat">
+        <div class="scat-lbl">Full Stack & Systems</div>
+        <div class="sitem"><div class="sdot"></div>React (Frontend)</div>
+        <div class="sitem"><div class="sdot"></div>PostgreSQL / Schema design</div>
+        <div class="sitem"><div class="sdot"></div>Backend-driven interfaces</div>
+        <div class="sitem"><div class="sdot"></div>Rapid prototyping</div>
+      </div>
+      <div class="scat">
+        <div class="scat-lbl">Data Engineering</div>
+        <div class="sitem"><div class="sdot"></div>Python</div>
+        <div class="sitem"><div class="sdot"></div>Data pipelines & validation</div>
+        <div class="sitem"><div class="sdot"></div>Sensor / telemetry systems</div>
+        <div class="sitem"><div class="sdot"></div>Data visualisation</div>
+      </div>
+      <div class="scat">
+        <div class="scat-lbl">Leadership & Delivery</div>
+        <div class="sitem"><div class="sdot"></div>Agile / Scrum</div>
+        <div class="sitem"><div class="sdot"></div>Sprint planning & retros</div>
+        <div class="sitem"><div class="sdot"></div>Business process optimisation</div>
+        <div class="sitem"><div class="sdot"></div>Stakeholder collaboration</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACT -->
+<section id="impact">
+  <div class="kicker">Impact</div>
+  <h2 class="sh2 rv">Ownership isn't<br>a buzzword. It's <em>a result.</em></h2>
+  <div class="imp-inner">
+    <div class="award-card rv">
+      <div class="astar">★</div>
+      <div class="aname">Star Award</div>
+      <div class="atag">Above & Beyond · 2025 & 2026</div>
+      <div class="ayears">
+        <div class="ayear">
+          <strong>2026</strong>
+          <p>Recognised for taking early ownership and driving high-impact delivery across multiple systems.</p>
+        </div>
+        <div class="ayear">
+          <strong>2025</strong>
+          <p>Recognised for significant contributions to enterprise releases, system integrations, and cross-team collaboration under tight timelines.</p>
+        </div>
+      </div>
+    </div>
+    <div class="stats-grid">
+      <div class="stile"><div class="snum" style="color:var(--electric)">2×</div><div class="slbl">Star Award — consecutive years</div></div>
+      <div class="stile"><div class="snum">3+</div><div class="slbl">Production AI systems shipped</div></div>
+      <div class="stile"><div class="snum">Full</div><div class="slbl">Stack — front to data layer</div></div>
+      <div class="stile"><div class="snum" style="color:var(--electric)">Fast</div><div class="slbl">Idea to working product</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="kicker">Process</div>
+  <h2 class="sh2 rv">How I work.</h2>
+  <div class="proc-grid">
+    <div class="pstep"><div class="pcircle">01</div><div class="pverb">Think</div><p class="pdesc2">Map the problem before touching a keyboard. Business context, constraints, and success metrics — defined first.</p></div>
+    <div class="pstep"><div class="pcircle">02</div><div class="pverb">Build</div><p class="pdesc2">AI-assisted coding with Claude accelerates execution — but architecture decisions stay human and intentional.</p></div>
+    <div class="pstep"><div class="pcircle">03</div><div class="pverb">Iterate</div><p class="pdesc2">Rapid feedback loops. Agile sprints. Real users inform the next move — not assumptions.</p></div>
+    <div class="pstep"><div class="pcircle">04</div><div class="pverb">Ship</div><p class="pdesc2">Production-grade. No loose ends. Systems that run under pressure and scale without babysitting.</p></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="ct-inner">
+    <div class="kicker">Contact</div>
+    <h2 class="ct-big rv">Have a system to build?<br>Let's make it <em>real.</em></h2>
+    <p class="ct-sub rv" style="transition-delay:.1s">I'm open to full-time roles, contract work, and ambitious collaborations. If it involves AI, systems, and real delivery — let's talk.</p>
+    <div class="ct-links rv" style="transition-delay:.22s">
+      <a class="clink" href="mailto:singhkaushki12@gmail.com"><span class="ci">✉</span> singhkaushki12@gmail.com</a>
+      <a class="clink" href="https://github.com/Kaushki-singh12" target="_blank"><span class="ci">⌥</span> github.com/Kaushki-singh12</a>
+      <a class="clink" href="https://linkedin.com/in/kaushki-singh" target="_blank"><span class="ci">→</span> linkedin.com/in/kaushki-singh</a>
+      <!-- <a class="clink" href="https://kaushki-singh12.github.io/My-Portfolio/" target="_blank"><span class="ci">◇</span> Portfolio Site</a> -->
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>Kaushki Singh © 2026 · Delhi, India</span>
+  <span>AI-Driven Full Stack Developer & Agile Leader</span>
+</footer>
+
+<script>
+// ── CURSOR
+const cur=document.getElementById('cur'),ring=document.getElementById('cur-ring'),glow=document.getElementById('cur-glow');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX;my=e.clientY;
+  cur.style.left=mx+'px';cur.style.top=my+'px';
+  glow.style.left=mx+'px';glow.style.top=my+'px';
+});
+(function animR(){rx+=(mx-rx)*.1;ry+=(my-ry)*.1;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(animR);})();
+document.querySelectorAll('a,button,.pcard,.stile').forEach(el=>{
+  el.addEventListener('mouseenter',()=>document.body.classList.add('hovering'));
+  el.addEventListener('mouseleave',()=>document.body.classList.remove('hovering'));
+});
+
+// ── PROGRESS BAR
+window.addEventListener('scroll',()=>{
+  document.getElementById('prog').style.width=(window.scrollY/(document.body.scrollHeight-window.innerHeight)*100)+'%';
+},{passive:true});
+
+// ── SCROLL REVEAL (with stagger)
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(!e.isIntersecting)return;
+    const el=e.target;
+    const base=parseFloat(el.style.transitionDelay||'0')*1000;
+    const siblings=[...(el.parentElement?.children||[])];
+    const idx=siblings.indexOf(el);
+    const staggerClasses=['pcard','pstep','scat','stile','jstep'];
+    const stagger=staggerClasses.some(c=>el.classList.contains(c))?idx*130:0;
+    setTimeout(()=>el.classList.add('in'),base+stagger);
+    io.unobserve(el);
+  });
+},{threshold:0.1});
+document.querySelectorAll('.rv,.rv-l,.rv-s,.jstep,.pcard,.scat,.award-card,.stile,.pstep').forEach(el=>io.observe(el));
+
+// ── MAGNETIC BUTTONS
+document.querySelectorAll('.btn-p,.btn-g').forEach(btn=>{
+  btn.addEventListener('mousemove',e=>{
+    const r=btn.getBoundingClientRect();
+    const dx=(e.clientX-r.left-r.width/2)*.14;
+    const dy=(e.clientY-r.top-r.height/2)*.22;
+    btn.style.transform=`translate(${dx}px,${dy}px)`;
+  });
+  btn.addEventListener('mouseleave',()=>{btn.style.transform='';});
+});
+
+// ── NAV ACTIVE HIGHLIGHT
+const sections=document.querySelectorAll('section[id]');
+const navAs=document.querySelectorAll('.nav-links a');
+const onScroll=()=>{
+  let cur2='';
+  sections.forEach(s=>{if(window.scrollY>=s.offsetTop-220)cur2=s.id;});
+  navAs.forEach(a=>{
+    const match=a.getAttribute('href')==='#'+cur2;
+    a.classList.toggle('active',match);
+  });
+};
+window.addEventListener('scroll',onScroll,{passive:true});
+
+// ── HERO PARALLAX (subtle)
+window.addEventListener('scroll',()=>{
+  const y=window.scrollY;
+  document.querySelector('.orb1').style.transform=`scale(1) translateY(${y*.08}px)`;
+  document.querySelector('.orb2').style.transform=`scale(1) translateY(${-y*.05}px)`;
+  document.querySelector('.hero-grid').style.transform=`translateY(${y*.04}px)`;
+},{passive:true});
+
+// ── COUNT-UP ANIMATION
+const countIO=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(!e.isIntersecting)return;
+    const el=e.target;
+    const txt=el.textContent.trim();
+    if(/^\d/.test(txt)){
+      const end=parseFloat(txt);
+      const suf=txt.replace(/[\d.]/g,'');
+      let n=0;const dur=1400;const fps=60;const steps=dur/1000*fps;
+      const t=setInterval(()=>{
+        n=Math.min(n+end/steps*2.5,end);
+        el.textContent=(Number.isInteger(end)?Math.round(n):n.toFixed(1))+suf;
+        if(n>=end)clearInterval(t);
+      },1000/fps);
+    }
+    countIO.unobserve(el);
+  });
+},{threshold:0.6});
+document.querySelectorAll('.snum').forEach(s=>countIO.observe(s));
+
+// ── LETTER SHIMMER on section headings (one-time on hover)
+document.querySelectorAll('.sh2').forEach(h=>{
+  h.addEventListener('mouseenter',()=>{
+    h.style.transition='text-shadow .3s';
+    h.style.textShadow='0 0 40px rgba(167,139,250,.12)';
+  });
+  h.addEventListener('mouseleave',()=>{h.style.textShadow='';});
+});
+</script>
+</body>
+</html>
